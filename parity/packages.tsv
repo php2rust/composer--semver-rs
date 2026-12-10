@@ -1,0 +1,6 @@
+# Upstream packages. composer/semver is not in symfony/demo's lock; 3.6.0
+# is the latest release, which symfony/asset-mapper's "composer/semver":
+# "^3.0" installs. Checked out at upstream/<package> by
+# scripts/fetch-upstream.sh.
+# package	version	reference	repository
+composer/semver	3.6.0	d92543b7ede9c4ec6b59853cefb061e39866d2cf	https://github.com/composer/semver.git

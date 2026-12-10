@@ -1,0 +1,13 @@
+# composer/semver at d92543b7ede9c4ec6b59853cefb061e39866d2cf: upstream file	classes	code lines	status	rust files
+src/Comparator.php	Comparator	34	ported	crates/semver/src/comparator.rs
+src/CompilingMatcher.php	CompilingMatcher	42	ported	crates/semver/src/compiling_matcher.rs
+src/Constraint/Bound.php	Bound	57	ported	crates/semver/src/constraint/bound.rs
+src/Constraint/Constraint.php	Constraint	258	ported	crates/semver/src/constraint/constraint.rs
+src/Constraint/ConstraintInterface.php	ConstraintInterface	11	ported	crates/semver/src/constraint/mod.rs
+src/Constraint/MatchAllConstraint.php	MatchAllConstraint	36	ported	crates/semver/src/constraint/match_all_constraint.rs
+src/Constraint/MatchNoneConstraint.php	MatchNoneConstraint	36	ported	crates/semver/src/constraint/match_none_constraint.rs
+src/Constraint/MultiConstraint.php	MultiConstraint	200	ported	crates/semver/src/constraint/multi_constraint.rs
+src/Interval.php	Interval	48	ported	crates/semver/src/interval.rs
+src/Intervals.php	Intervals	342	ported	crates/semver/src/intervals.rs
+src/Semver.php	Semver	60	ported	crates/semver/src/semver.rs
+src/VersionParser.php	VersionParser	354	ported	crates/semver/src/version_parser.rs

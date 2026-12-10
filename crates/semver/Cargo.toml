@@ -1,0 +1,25 @@
+[package]
+name = "composer-semver"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+autotests = false
+description = "Rust port of composer/semver: version normalization, constraint parsing and matching, intervals"
+
+[lib]
+name = "composer_semver"
+
+# The tests are modules of one binary (tests/main.rs): one link.
+[[test]]
+name = "main"
+path = "tests/main.rs"
+
+[dependencies]
+php-pcre = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

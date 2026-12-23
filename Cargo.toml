@@ -2,12 +2,13 @@
 members = ["crates/semver"]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, pinned to the
-# commit symfony--symfony-rs uses (69f64a9), so both share one build of
-# them. To work on several repositories, override a git source with a
-# local path in an uncommitted .cargo/config.toml.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. To work on several
+# repositories, override a git source with a local path in an uncommitted
+# .cargo/config.toml.
 [workspace.dependencies]
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "69f64a930d9f5b473893ce6e0006012a23f39c55" }
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 serde_json = "1.0.154"
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as

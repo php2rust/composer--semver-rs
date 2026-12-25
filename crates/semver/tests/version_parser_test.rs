@@ -2,8 +2,8 @@
 //!
 //! Upstream: composer/semver tests/VersionParserTest.php
 
-use composer_semver::constraint::{ConstraintInterface, MatchAllConstraint};
-use composer_semver::{VersionParser, manipulate_version_string};
+use php2rs_composer_semver::constraint::{ConstraintInterface, MatchAllConstraint};
+use php2rs_composer_semver::{VersionParser, manipulate_version_string};
 
 use crate::common::{c, cases, multi};
 
@@ -51,7 +51,10 @@ fn testNormalizeFails() {
         let result = parser.normalize(case.str(0), None);
         assert_eq!(
             Some("UnexpectedValueException"),
-            result.as_ref().err().map(composer_semver::Error::class),
+            result
+                .as_ref()
+                .err()
+                .map(php2rs_composer_semver::Error::class),
             "{}: {result:?}",
             case.name
         );
@@ -363,7 +366,10 @@ fn testParseConstraintsFails() {
         let result = parser.parse_constraints(case.str(0));
         assert_eq!(
             Some("UnexpectedValueException"),
-            result.as_ref().err().map(composer_semver::Error::class),
+            result
+                .as_ref()
+                .err()
+                .map(php2rs_composer_semver::Error::class),
             "{}: {:?}",
             case.name,
             result.map(|c| c.to_string())

@@ -12,8 +12,8 @@
 
 use std::sync::LazyLock;
 
-use composer_semver::Compiled;
-use composer_semver::constraint::{
+use php2rs_composer_semver::Compiled;
+use php2rs_composer_semver::constraint::{
     Bound, Constraint, ConstraintInterface, MatchAllConstraint, MatchNoneConstraint,
     MultiConstraint, Operator,
 };

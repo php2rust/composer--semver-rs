@@ -16578,6 +16578,95 @@
             ]
         },
         {
+            "name": "branch names are a list when duplicates are removed",
+            "args": [
+                {
+                    "map": [
+                        {
+                            "key": "numeric",
+                            "value": [
+                                {
+                                    "map": [
+                                        {
+                                            "key": "start",
+                                            "value": ">= 0.0.0.0-dev"
+                                        },
+                                        {
+                                            "key": "end",
+                                            "value": "< 9223372036854775807.0.0.0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "branches",
+                            "value": {
+                                "map": [
+                                    {
+                                        "key": "names",
+                                        "value": [
+                                            "dev-master",
+                                            "dev-foo"
+                                        ]
+                                    },
+                                    {
+                                        "key": "exclude",
+                                        "value": true
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "!= dev-master, != dev-master, != dev-foo"
+            ]
+        },
+        {
+            "name": "branch names are a list when names are dropped by a disjunction",
+            "args": [
+                {
+                    "map": [
+                        {
+                            "key": "numeric",
+                            "value": [
+                                {
+                                    "map": [
+                                        {
+                                            "key": "start",
+                                            "value": ">= 0.0.0.0-dev"
+                                        },
+                                        {
+                                            "key": "end",
+                                            "value": "< 9223372036854775807.0.0.0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "branches",
+                            "value": {
+                                "map": [
+                                    {
+                                        "key": "names",
+                                        "value": [
+                                            "dev-foo"
+                                        ]
+                                    },
+                                    {
+                                        "key": "exclude",
+                                        "value": true
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "!= dev-master, != dev-foo || != dev-foo"
+            ]
+        },
+        {
             "name": "conjunctive constraints should be intersected",
             "args": [
                 {
@@ -19390,145 +19479,166 @@
         {
             "name": "24",
             "args": [
+                "!= dev-foo, != dev-foo, != dev-bar",
+                "!= dev-foo"
+            ]
+        },
+        {
+            "name": "25",
+            "args": [
+                "!= dev-foo, != dev-bar || != dev-bar",
+                "!= dev-bar"
+            ]
+        },
+        {
+            "name": "26",
+            "args": [
+                "!= dev-foo, != dev-bar || != dev-bar",
+                "!= dev-foo, != dev-bar || != dev-bar"
+            ]
+        },
+        {
+            "name": "27",
+            "args": [
                 "< dev-foo",
                 "= dev-foo"
             ]
         },
         {
-            "name": "25",
+            "name": "28",
             "args": [
                 "< 0.0.0",
                 "< 0.0.0"
             ]
         },
         {
-            "name": "26",
+            "name": "29",
             "args": [
                 "< 0.0.0",
                 "^1.0"
             ]
         },
         {
-            "name": "27",
+            "name": "30",
             "args": [
                 "1.5.*",
                 "^1.4"
             ]
         },
         {
-            "name": "28",
+            "name": "31",
             "args": [
                 "1.5.*",
                 "1.3 - 1.6 || 1.8 - 1.9"
             ]
         },
         {
-            "name": "29",
+            "name": "32",
             "args": [
                 "1.3.2",
                 "1.3.0 || 1.3.1 || 1.3.2"
             ]
         },
         {
-            "name": "30",
+            "name": "33",
             "args": [
                 "1.3.1",
                 "1.3.0 || 1.3.1 || 1.3.2"
             ]
         },
         {
-            "name": "31",
+            "name": "34",
             "args": [
                 "1.3.1 || 1.3.1",
                 "1.3.1"
             ]
         },
         {
-            "name": "32",
+            "name": "35",
             "args": [
                 "^1.0 || ^3.2",
                 "^1.0 || ^3.0"
             ]
         },
         {
-            "name": "33",
+            "name": "36",
             "args": [
                 "^1.3 || ^3.2",
                 ">1.2"
             ]
         },
         {
-            "name": "34",
+            "name": "37",
             "args": [
                 "^1.6",
                 "<1.3 || >1.5"
             ]
         },
         {
-            "name": "35",
+            "name": "38",
             "args": [
                 ">1.6",
                 "<1.3 || >1.5"
             ]
         },
         {
-            "name": "36",
+            "name": "39",
             "args": [
                 ">1.6",
                 ">1.5, >1.4, !=1.1"
             ]
         },
         {
-            "name": "37",
+            "name": "40",
             "args": [
                 ">1.6",
                 ">1.5 || >1.7"
             ]
         },
         {
-            "name": "38",
+            "name": "41",
             "args": [
                 "^1.1",
                 "> 1.0.0"
             ]
         },
         {
-            "name": "39",
+            "name": "42",
             "args": [
                 "^1.1, !=1.5.0",
                 "> 1.0.0"
             ]
         },
         {
-            "name": "40",
+            "name": "43",
             "args": [
                 "^1.1, !=0.5.0",
                 "> 1.0.0"
             ]
         },
         {
-            "name": "41",
+            "name": "44",
             "args": [
                 "^2.0 || dev-foo",
                 "> 1.0 || dev-foo || dev-bar"
             ]
         },
         {
-            "name": "42",
+            "name": "45",
             "args": [
                 "^1.0, ^1.2",
                 ">=1.2"
             ]
         },
         {
-            "name": "43",
+            "name": "46",
             "args": [
                 "^1.0, ^1.2",
                 "^1.2"
             ]
         },
         {
-            "name": "44",
+            "name": "47",
             "args": [
                 "^1.0, ^1.2 || ^1.3",
                 "^1.2"

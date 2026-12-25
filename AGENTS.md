@@ -14,12 +14,13 @@ This repository ports composer/semver to Rust, behaviour for behaviour. Its curr
    Record vectors from real PHP for what tests leave open (a recorder in
    `oracle/recorders/`, a target in `scripts/record.sh`).
 3. Update the crate README's contract table. Nothing outside it is claimed.
+   Record each difference from PHP in `docs/differences.md`.
 
 ## Rules
 
 - No PHP source code (php-src) in this repository. composer/semver's
   source and tests (MIT) are the specification. PHP's own behaviour belongs
-  in php2rust-compatibility-tools (php2rust-value), learned from the oracle.
+  in php2rs-compatibility-tools, learned from the oracle.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - Use existing Rust crates where they do the same job as a PHP library;

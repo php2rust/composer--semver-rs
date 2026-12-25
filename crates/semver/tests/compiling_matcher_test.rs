@@ -6,8 +6,8 @@ use std::any::Any;
 use std::fmt;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use composer_semver::CompilingMatcher;
-use composer_semver::constraint::{Bound, Constraint, ConstraintInterface, Operator};
+use php2rs_composer_semver::CompilingMatcher;
+use php2rs_composer_semver::constraint::{Bound, Constraint, ConstraintInterface, Operator};
 
 use crate::common::c;
 

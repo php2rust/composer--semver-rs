@@ -1,4 +1,4 @@
-# composer/semver at d92543b7ede9c4ec6b59853cefb061e39866d2cf: upstream file	classes	code lines	status	rust files
+# composer/semver at b3f93f75858c53e9f064d1eacc6a8a00949ea643: upstream file	classes	code lines	status	rust files
 src/Comparator.php	Comparator	34	ported	crates/semver/src/comparator.rs
 src/CompilingMatcher.php	CompilingMatcher	42	ported	crates/semver/src/compiling_matcher.rs
 src/Constraint/Bound.php	Bound	57	ported	crates/semver/src/constraint/bound.rs

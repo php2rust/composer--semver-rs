@@ -2,10 +2,10 @@
 //!
 //! Upstream: composer/semver tests/Constraint/MultiConstraintTest.php
 
-use composer_semver::constraint::{
+use php2rs_composer_semver::constraint::{
     Bound, ConstraintInterface, MatchAllConstraint, MultiConstraint, instance_of,
 };
-use composer_semver::{Intervals, VersionParser};
+use php2rs_composer_semver::{Intervals, VersionParser};
 
 use crate::common::{c, cases, constraints, match_compiled, multi};
 

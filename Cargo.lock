@@ -30,8 +30,7 @@ checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
 name = "composer-semver"
 version = "0.1.0"
 dependencies = [
- "php2rust-regex",
- "serde_json",
+ "php2rs-composer-semver",
 ]
 
 [[package]]
@@ -58,11 +57,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
-name = "php2rust-regex"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
 dependencies = [
  "fancy-regex",
+]
+
+[[package]]
+name = "php2rs-composer-semver"
+version = "0.1.0+3.6.2"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "serde_json",
 ]
 
 [[package]]

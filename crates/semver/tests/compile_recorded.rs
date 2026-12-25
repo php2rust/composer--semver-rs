@@ -4,8 +4,8 @@
 //!
 //! Upstream: none
 
-use composer_semver::VersionParser;
-use composer_semver::constraint::{Constraint, ConstraintInterface, Operator};
+use php2rs_composer_semver::VersionParser;
+use php2rs_composer_semver::constraint::{Constraint, ConstraintInterface, Operator};
 use serde_json::Value;
 
 const OPERATORS: [Operator; 6] = [

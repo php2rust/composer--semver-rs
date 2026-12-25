@@ -1,5 +1,9 @@
 [workspace]
-members = ["crates/semver"]
+members = [
+    "crates/semver",
+    # The old names, forwarding to the crates above.
+    "old-name",
+]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
@@ -8,7 +12,7 @@ resolver = "3"
 # repositories, override a git source with a local path in an uncommitted
 # .cargo/config.toml.
 [workspace.dependencies]
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 serde_json = "1.0.154"
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as

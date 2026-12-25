@@ -10,6 +10,7 @@ mod comparator_test;
 mod compile_recorded;
 mod compiling_matcher_test;
 mod constraint;
+mod generated_recorded;
 mod intervals_test;
 mod semver_test;
 mod subsets_test;

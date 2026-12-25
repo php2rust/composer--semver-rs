@@ -2,8 +2,8 @@
 //!
 //! Upstream: composer/semver tests/IntervalsTest.php
 
-use composer_semver::constraint::{ConstraintInterface, MatchNoneConstraint};
-use composer_semver::{DevIntervals, Interval, IntervalSet, Intervals, VersionParser};
+use php2rs_composer_semver::constraint::{ConstraintInterface, MatchNoneConstraint};
+use php2rs_composer_semver::{DevIntervals, Interval, IntervalSet, Intervals, VersionParser};
 use serde_json::{Value, json};
 
 use crate::common::{c, cases, constraint, multi};
@@ -19,6 +19,20 @@ fn parse_all(parser: VersionParser, parts: &[String]) -> Vec<Box<dyn ConstraintI
         .iter()
         .map(|part| parser.parse_constraints(part).expect("parsed"))
         .collect()
+}
+
+#[test]
+fn testWildcardDoesNotIntersectMatchNone() {
+    let parser = VersionParser::new();
+    let wildcard = parser.parse_constraints("*").expect("parsed");
+    let compacted =
+        Intervals::compact_constraint(&*parser.parse_constraints(">2,<1").expect("parsed"));
+
+    let match_none: Box<dyn ConstraintInterface> = Box::new(MatchNoneConstraint::new());
+    for none in [match_none, compacted] {
+        assert!(!Intervals::have_intersections(&*wildcard, &*none));
+        assert!(!Intervals::have_intersections(&*none, &*wildcard));
+    }
 }
 
 #[test]

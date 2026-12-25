@@ -2,7 +2,7 @@
 //!
 //! Upstream: composer/semver tests/SemverTest.php
 
-use composer_semver::Semver;
+use php2rs_composer_semver::Semver;
 
 use crate::common::cases;
 

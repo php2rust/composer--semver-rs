@@ -2,7 +2,7 @@
 //!
 //! Upstream: composer/semver tests/ComparatorTest.php
 
-use composer_semver::Comparator;
+use php2rs_composer_semver::Comparator;
 
 use crate::common::cases;
 

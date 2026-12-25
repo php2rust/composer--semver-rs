@@ -21,6 +21,8 @@ documented scope.
 
 An unofficial Rust port of [composer/semver](https://github.com/composer/semver), which symfony/asset-mapper uses to check importmap package versions. The upstream revision is recorded in `parity/packages.tsv`; the current scope is in the [crate README](crates/semver/README.md).
 
+The crate is `php2rs-composer-semver` (library `php2rs_composer_semver`). The old name `composer-semver` forwards to it (`old-name/`). The known differences from PHP are in [docs/differences.md](docs/differences.md).
+
 ## Checks
 
 There is no hosted CI. Run every gate locally, from any directory:

@@ -115,16 +115,16 @@ impl Intervals {
     /// `Intervals::haveIntersections($a, $b)`: whether the constraints
     /// intersect.
     pub fn have_intersections(a: &dyn ConstraintInterface, b: &dyn ConstraintInterface) -> bool {
-        if instance_of::<MatchAllConstraint>(a).is_some()
-            || instance_of::<MatchAllConstraint>(b).is_some()
-        {
-            return true;
-        }
-
         if instance_of::<MatchNoneConstraint>(a).is_some()
             || instance_of::<MatchNoneConstraint>(b).is_some()
         {
             return false;
+        }
+
+        if instance_of::<MatchAllConstraint>(a).is_some()
+            || instance_of::<MatchAllConstraint>(b).is_some()
+        {
+            return true;
         }
 
         let intersection_intervals =
@@ -422,7 +422,8 @@ impl Intervals {
             }
         }
 
-        branches.names = array_unique(&branches.names);
+        // reindex, as the array functions above keep the keys and is_subset_of compares the names by index
+        branches.names = array_merge(&array_unique(&branches.names), &[]);
 
         if numeric_groups.len() == 1 {
             return IntervalSet {

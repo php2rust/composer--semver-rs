@@ -1,4 +1,4 @@
-# composer/semver at d92543b7ede9c4ec6b59853cefb061e39866d2cf: upstream test	method	status	rust test
+# composer/semver at b3f93f75858c53e9f064d1eacc6a8a00949ea643: upstream test	method	status	rust test
 tests/ComparatorTest.php	ComparatorTest::testCompare	ported	crates/semver/tests/comparator_test.rs::testCompare
 tests/ComparatorTest.php	ComparatorTest::testEqualTo	ported	crates/semver/tests/comparator_test.rs::testEqualTo
 tests/ComparatorTest.php	ComparatorTest::testGreaterThan	ported	crates/semver/tests/comparator_test.rs::testGreaterThan
@@ -44,6 +44,7 @@ tests/Constraint/MultiConstraintTest.php	MultiConstraintTest::testMultipleMultiC
 tests/IntervalsTest.php	IntervalsTest::testCompactConstraint	ported	crates/semver/tests/intervals_test.rs::testCompactConstraint
 tests/IntervalsTest.php	IntervalsTest::testCompactConstraintKeepsMatchedSet	ported	crates/semver/tests/intervals_test.rs::testCompactConstraintKeepsMatchedSet
 tests/IntervalsTest.php	IntervalsTest::testGetIntervals	ported	crates/semver/tests/intervals_test.rs::testGetIntervals
+tests/IntervalsTest.php	IntervalsTest::testWildcardDoesNotIntersectMatchNone	ported	crates/semver/tests/intervals_test.rs::testWildcardDoesNotIntersectMatchNone
 tests/SemverTest.php	SemverTest::testSatisfiedBy	ported	crates/semver/tests/semver_test.rs::testSatisfiedBy
 tests/SemverTest.php	SemverTest::testSatisfies	ported	crates/semver/tests/semver_test.rs::testSatisfies
 tests/SemverTest.php	SemverTest::testSort	ported	crates/semver/tests/semver_test.rs::testSort

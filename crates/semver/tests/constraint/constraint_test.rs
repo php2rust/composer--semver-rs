@@ -6,8 +6,8 @@ use std::any::{Any, type_name};
 use std::fmt;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use composer_semver::Intervals;
-use composer_semver::constraint::{
+use php2rs_composer_semver::Intervals;
+use php2rs_composer_semver::constraint::{
     Bound, Constraint, ConstraintInterface, MatchAllConstraint, MultiConstraint, Operator,
 };
 

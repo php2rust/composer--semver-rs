@@ -585,11 +585,10 @@ pub fn manipulate_version_string(
         if i > position {
             pad.clone_into(&mut parts[i]);
         } else if i == position && increment != 0 {
-            // PHP's `+=`: the leading (signed) integer of the string
-            let value = leading_int(&parts[i]).saturating_add(increment);
-            parts[i] = value.to_string();
+            let (value, negative) = php::add_to_numeric_string(&parts[i], increment);
+            parts[i] = value;
             // If $matches[$i] was 0, carry the decrement
-            if value < 0 {
+            if negative {
                 pad.clone_into(&mut parts[i]);
                 position -= 1;
 
@@ -605,14 +604,6 @@ pub fn manipulate_version_string(
         "{}.{}.{}.{}",
         parts[1], parts[2], parts[3], parts[4]
     ))
-}
-
-/// The integer at the start of a numeric string (`"-3"`, `"12"`), 0 for
-/// none.
-fn leading_int(s: &str) -> i64 {
-    let (sign, digits) = s.strip_prefix('-').map_or((1, s), |rest| (-1, rest));
-    let digits: String = digits.chars().take_while(char::is_ascii_digit).collect();
-    digits.parse::<i64>().map_or(0, |n| sign * n)
 }
 
 /// `expandStability($stability)`: expand shorthand stability string to

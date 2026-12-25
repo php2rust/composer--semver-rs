@@ -16,6 +16,8 @@ out=crates/semver/tests/data/$target.json
 if [[ -n ${PHP_BIN:-} ]]; then
   "$PHP_BIN" "$recorder" > "$out"
 else
+  # The first run builds the image; its log must not go into the JSON.
+  docker compose -f oracle/compose.yaml build --quiet >&2
   docker compose -f oracle/compose.yaml run --rm -T php "$recorder" > "$out"
 fi
 echo "wrote $out"

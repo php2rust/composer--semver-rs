@@ -2,7 +2,7 @@
 //!
 //! Upstream: composer/semver tests/Constraint/MatchNoneConstraintTest.php
 
-use composer_semver::constraint::{ConstraintInterface, MatchNoneConstraint};
+use php2rs_composer_semver::constraint::{ConstraintInterface, MatchNoneConstraint};
 
 use crate::common::c;
 

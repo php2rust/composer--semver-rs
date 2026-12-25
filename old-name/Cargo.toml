@@ -1,0 +1,13 @@
+[package]
+name = "composer-semver"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-composer-semver; use that crate instead"
+
+[dependencies]
+php2rs-composer-semver = { path = "../crates/semver", default-features = false }
+
+[lints]
+workspace = true

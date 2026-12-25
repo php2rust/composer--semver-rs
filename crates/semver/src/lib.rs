@@ -1,4 +1,4 @@
-//! A port of composer/semver 3.6.0: Composer's version normalization,
+//! A port of composer/semver 3.6.2: Composer's version normalization,
 //! constraint parsing and matching, comparison, sorting and interval
 //! arithmetic. The crate README lists what is ported.
 //!

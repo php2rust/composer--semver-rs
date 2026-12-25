@@ -15,7 +15,7 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::{self, Pcre};
 
 /// The groups of a match as `preg_match($pattern, $subject, $matches)`
 /// fills `$matches`: groups after the last one that took part are left
@@ -148,7 +148,7 @@ pub fn preg_replace(regex: &str, replacement: &str, subject: &str) -> String {
 
 /// `preg_quote($str)`.
 pub fn preg_quote(s: &str) -> String {
-    String::from_utf8_lossy(&php_pcre::preg_quote(s.as_bytes(), None)).into_owned()
+    String::from_utf8_lossy(&regex::preg_quote(s.as_bytes(), None)).into_owned()
 }
 
 /// `var_export($string, true)`: single quotes, `\` and `'` escaped.
@@ -173,6 +173,35 @@ pub fn strtolower(s: &str) -> String {
 /// `trim()`: `" \t\n\r\0\x0B"` from both ends.
 pub fn trim(s: &str) -> &str {
     s.trim_matches([' ', '\t', '\n', '\r', '\0', '\x0B'])
+}
+
+/// `$s += $n` for a string of digits, with or without a sign: the sum as a
+/// string, and whether it is below zero. A number outside of the int range
+/// is a float, as in PHP (`99999999999999999999` + 1 is `1.0E+20`).
+pub fn add_to_numeric_string(s: &str, n: i64) -> (String, bool) {
+    let (sign, digits) = s.strip_prefix('-').map_or(("", s), |digits| ("-", digits));
+    let end = digits
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(digits.len());
+    let number = format!("{sign}{}", if end == 0 { "0" } else { &digits[..end] });
+    if let Some(sum) = number.parse::<i64>().ok().and_then(|i| i.checked_add(n)) {
+        return (sum.to_string(), sum < 0);
+    }
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "PHP adds an int to a float in the same way"
+    )]
+    let sum = number.parse::<f64>().unwrap_or_default() + n as f64;
+    if sum.is_infinite() {
+        return (if sum < 0.0 { "-INF" } else { "INF" }.to_owned(), sum < 0.0);
+    }
+    // PHP writes 14 significant digits (the `precision` setting's default),
+    // with an exponent for a float this large: 1.0E+20, 9.2233720368548E+18.
+    let text = format!("{sum:.13e}");
+    let (mantissa, exponent) = text.split_once('e').unwrap_or((&text, "0"));
+    let mantissa = mantissa.trim_end_matches('0');
+    let fraction = if mantissa.ends_with('.') { "0" } else { "" };
+    (format!("{mantissa}{fraction}E+{exponent}"), sum < 0.0)
 }
 
 /// `version_compare($version1, $version2)`: -1, 0 or 1.

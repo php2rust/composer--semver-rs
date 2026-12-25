@@ -2,8 +2,8 @@
 //!
 //! Upstream: composer/semver tests/SubsetsTest.php
 
-use composer_semver::constraint::{MatchAllConstraint, MatchNoneConstraint};
-use composer_semver::{Intervals, VersionParser};
+use php2rs_composer_semver::constraint::{MatchAllConstraint, MatchNoneConstraint};
+use php2rs_composer_semver::{Intervals, VersionParser};
 
 use crate::common::cases;
 

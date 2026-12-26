@@ -8,7 +8,7 @@ means that the compiler enforces it.
 Review: tests and source compared with the PHP source on 2026-12-26
 (`parity/ported-test-audit.tsv`). 9,000 generated versions, constraints and pairs of
 constraints give the same results as PHP 8.4.27 (`tests/generated_recorded.rs`).
-Not yet approved by the owner.
+Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|

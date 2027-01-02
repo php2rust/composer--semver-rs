@@ -6,10 +6,30 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-composer-semver
 
-A port of `composer/semver` 3.6.2 (`b3f93f75`), the
-version that symfony/asset-mapper's `"composer/semver": "^3.0"` installs.
-MIT; composer/semver source and tests copyright Composer.
-Unofficial, not affiliated with or endorsed by the Composer project or PHP.
+An unofficial Rust port of
+[composer/semver](https://github.com/composer/semver) 3.6.2: version
+normalization, constraints, comparison and sorting, as Composer does them.
+
+[Documentation](https://docs.rs/php2rs-composer-semver) ·
+[Source](https://github.com/php2rust/composer--semver-rs/tree/main/crates/semver) ·
+[Original PHP package](https://github.com/composer/semver)
+
+```toml
+[dependencies]
+php2rs-composer-semver = "0.1.0"
+```
+
+```rust
+use php2rs_composer_semver::{Comparator, Semver, VersionParser};
+
+assert!(Semver::satisfies("1.2.3", "^1.0")?);
+assert!(Comparator::greater_than("2.0.0", "2.0.0-beta1"));
+assert_eq!(Semver::sort(&["1.10", "1.9", "1.10-RC1"])?, ["1.9", "1.10-RC1", "1.10"]);
+assert_eq!(VersionParser::new().normalize("v1.2", None)?, "1.2.0.0");
+```
+
+Not affiliated with or endorsed by the Composer project. MIT, as the original:
+see LICENSE and LICENSE-UPSTREAM for the licenses and copyright notices.
 
 Versions and constraints are strings, as in PHP. A constraint is a value:
 `ConstraintInterface` is a trait, `MultiConstraint` owns its constraints
